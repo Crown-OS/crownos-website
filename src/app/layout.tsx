@@ -6,6 +6,7 @@ import {
   Inter,
 } from "next/font/google";
 import localFont from "next/font/local";
+import { SpringScroll } from "@/components/motion/SpringScroll";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -19,6 +20,7 @@ const clashDisplay = localFont({
 const inter = Inter({
   variable: "--font-inter-variable",
   subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -44,7 +46,7 @@ const firaCode = Fira_Code({
 });
 
 const NO_SCRIPT_STYLE =
-  ":root{overflow:visible!important}.intro{display:none}[data-intro-target]{opacity:1!important}[data-reveal],.split-letter>span,.text-sweep{animation-play-state:running!important}";
+  ":root{overflow:visible!important}.intro{display:none}[data-intro-target]{opacity:1!important}[data-reveal],.split-letter>span,.text-sweep{animation-play-state:running!important}.scroll-letter{animation:none!important}";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -99,7 +101,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <style>{NO_SCRIPT_STYLE}</style>
         </noscript>
       </head>
-      <body>{children}</body>
+      <body>
+        <SpringScroll />
+        {children}
+      </body>
     </html>
   );
 }

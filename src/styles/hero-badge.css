@@ -1,0 +1,29 @@
+@utility hero-badge {
+  @apply text-label text-trim;
+  --badge-tracking: 0.02em;
+  letter-spacing: var(--badge-tracking);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  height: 1.84em;
+  padding-inline: 0.8em calc(0.8em - var(--badge-tracking));
+  font-size: max(0.625rem, calc(var(--text-hero) * 0.05));
+  border: max(2px, 0.125em) solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--color-ink);
+  text-shadow: none;
+  background:
+    linear-gradient(var(--color-foreground), var(--color-foreground))
+    padding-box,
+    linear-gradient(
+      90deg,
+      var(--color-sweep-sky),
+      var(--color-sweep-blue) 25%,
+      var(--color-sweep-pink) 55%,
+      var(--color-sweep-red) 80%,
+      var(--color-sweep-orange)
+    )
+    border-box;
+  box-shadow: 0 0.33em 1em -0.33em
+    color-mix(in srgb, var(--color-sweep-pink) 60%, transparent);
+}

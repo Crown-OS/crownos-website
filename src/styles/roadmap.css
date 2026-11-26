@@ -1,0 +1,126 @@
+@property --roadmap-fill {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@utility roadmap-timeline {
+  view-timeline: --roadmap block;
+}
+
+@utility roadmap-row {
+  position: absolute;
+  left: calc(var(--row-start, 0) * 100%);
+  width: calc(var(--row-span, 1) * 100%);
+  top: calc(var(--row-top) * 1rem);
+  height: calc(var(--row-height) * 1rem);
+}
+
+@utility roadmap-at {
+  position: absolute;
+  left: calc(var(--at) * 100%);
+}
+
+@utility roadmap-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(255 255 255 / 0.04) 0 1px,
+    transparent 1px 9px
+  );
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: roadmap-hatch-drift linear both;
+      animation-timeline: --roadmap;
+      animation-range: cover;
+    }
+  }
+}
+
+@utility roadmap-today-glow {
+  background:
+    linear-gradient(
+      90deg,
+      var(--color-sweep-sky),
+      var(--color-sweep-blue),
+      var(--color-sweep-pink),
+      var(--color-sweep-orange),
+      var(--color-sweep-sky)
+    )
+    0 0 / 200% 100%;
+  filter: blur(12px);
+  opacity: 0.85;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: roadmap-glow-drift 6s linear infinite;
+  }
+}
+
+@utility roadmap-pie {
+  background: conic-gradient(
+    var(--color-foreground) calc(var(--roadmap-fill) * 1turn),
+    transparent 0
+  );
+}
+
+@utility roadmap-reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--reveal-name, roadmap-bar-grow) linear both;
+      animation-timeline: --roadmap;
+      animation-range: entry calc(var(--reveal-at) * 1rem + 2rem) entry
+        calc(var(--reveal-at) * 1rem + 13rem);
+    }
+  }
+}
+
+@utility roadmap-today-line {
+  transform-origin: 50% 0;
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: roadmap-line-draw linear both;
+      animation-timeline: --roadmap;
+      animation-range: entry 10% entry 90%;
+    }
+  }
+}
+
+@keyframes roadmap-bar-grow {
+  from {
+    opacity: 0;
+    clip-path: inset(-3rem 100% -3rem -3rem);
+    translate: -1.5rem 0;
+    --roadmap-fill: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(-3rem);
+  }
+}
+
+@keyframes roadmap-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes roadmap-line-draw {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes roadmap-glow-drift {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes roadmap-hatch-drift {
+  to {
+    background-position: 0 -12rem;
+  }
+}

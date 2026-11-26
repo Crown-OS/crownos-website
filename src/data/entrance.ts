@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 
 export const entranceDelay = {
-  eyebrow: 0,
+  badge: 0,
+  eyebrow: 120,
   headline: 350,
   slogan: 900,
   sloganSweep: 2200,

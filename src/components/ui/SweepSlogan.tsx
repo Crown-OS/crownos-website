@@ -18,7 +18,7 @@ export function SweepSlogan({
   return (
     <p
       {...paragraphProps}
-      className={`text-trim font-inter font-normal text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.1)] text-tagline tracking-[-0.03em] [font-kerning:normal] ${className}`}
+      className={`text-trim font-inter font-normal text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.1)] text-tagline tracking-[-0.02em] [font-kerning:normal] [font-variation-settings:'opsz'_32] ${className}`}
     >
       {lead}{" "}
       <span

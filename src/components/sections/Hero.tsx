@@ -27,6 +27,7 @@ function renderHeadlineLetter(letter: string) {
   );
 }
 
+const BADGE_TIMING = delayStyle(entranceDelay.badge);
 const EYEBROW_TIMING = delayStyle(entranceDelay.eyebrow);
 const CTA_TIMING = delayStyle(entranceDelay.actions);
 
@@ -37,7 +38,10 @@ export function Hero() {
       className="relative isolate flex flex-col items-center overflow-clip px-gutter pt-10 text-center md:pt-14"
     >
       <div className="text-lift flex flex-col items-center">
-        <hgroup className="flex flex-col items-center gap-3 md:gap-6">
+        <hgroup className="relative flex flex-col items-center gap-3 md:gap-6">
+          <p data-reveal style={BADGE_TIMING} className="hero-badge">
+            {hero.badge}
+          </p>
           <p
             data-reveal="text"
             style={EYEBROW_TIMING}

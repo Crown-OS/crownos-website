@@ -1,6 +1,7 @@
 import type { HorizonGlowGeometry } from "@/shaders/horizon-glow";
 
 export const hero = {
+  badge: "Beta",
   eyebrow: "Introducing",
   headline: ["CrownOS"],
   slogan: {

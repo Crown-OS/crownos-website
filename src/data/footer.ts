@@ -27,6 +27,7 @@ export const footer = {
         { label: "Agents", href: "/#agent" },
         { label: "Platform", href: "/#platform" },
         { label: "CrownLink", href: "/#crownlink" },
+        { label: "Roadmap", href: "/#roadmap" },
         { label: "Download", href: latestIsoUrl },
       ],
     },
