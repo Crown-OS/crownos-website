@@ -1,8 +1,8 @@
 export const manifestoCopy = {
   label: "Why CrownOS",
   statementLines: [
-    "CrownOS is open source,",
-    "private and fast on the hardware you own,",
-    "with agents for the busywork and your phone in sync.",
+    "We spent decades teaching people",
+    "how to use computers. It's time computers learned",
+    "how to work for people.",
   ],
 } as const;

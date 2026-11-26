@@ -27,7 +27,10 @@ function renderHeadlineLetter(letter: string) {
   );
 }
 
-const BADGE_TIMING = delayStyle(entranceDelay.badge);
+const BADGE_TIMING = delayStyle(entranceDelay.badge, {
+  "--sweep-at": `${entranceDelay.sloganSweep}ms`,
+  "--sweep-cycle": "6s",
+});
 const EYEBROW_TIMING = delayStyle(entranceDelay.eyebrow);
 const CTA_TIMING = delayStyle(entranceDelay.actions);
 
@@ -40,7 +43,9 @@ export function Hero() {
       <div className="text-lift flex flex-col items-center">
         <hgroup className="relative flex flex-col items-center gap-3 md:gap-6">
           <p data-reveal style={BADGE_TIMING} className="hero-badge">
-            {hero.badge}
+            <span data-text={hero.badge} className="text-sweep">
+              {hero.badge}
+            </span>
           </p>
           <p
             data-reveal="text"

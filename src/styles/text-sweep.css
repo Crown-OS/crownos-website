@@ -6,9 +6,9 @@
   position: relative;
   background-image: linear-gradient(
     90deg,
-    var(--color-foreground) 33.33%,
+    var(--sweep-base, var(--color-foreground)) 33.33%,
     var(--sweep-band),
-    var(--color-foreground) 66.67%
+    var(--sweep-base, var(--color-foreground)) 66.67%
   );
   background-size: 300% 100%;
   background-position: 0 0;
