@@ -58,8 +58,9 @@ export function Hero() {
             id="hero-title"
             lines={hero.headline}
             delay={entranceDelay.headline}
+            staggerFrom="center"
             renderLetter={renderHeadlineLetter}
-            className="text-hero text-trim"
+            className="letters-emerge text-hero text-trim"
           />
         </hgroup>
         <SweepSlogan

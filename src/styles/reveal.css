@@ -27,12 +27,13 @@
 
 @utility split-letter {
   display: inline-block;
-  clip-path: inset(-10% -10% -20% -10%);
+  clip-path: var(--letter-clip, inset(-10% -10% -20% -10%));
 
   & > span {
     display: inline-block;
-    animation: letter-rise 0.85s var(--ease-out-quart)
-      calc(var(--delay) + var(--i, 0) * 28ms) both;
+    animation: var(--letter-keyframes, letter-rise)
+      var(--letter-duration, 0.85s) var(--ease-out-quart)
+      calc(var(--delay) + var(--i, 0) * var(--letter-stagger, 28ms)) both;
 
     @variant intro-waiting {
       animation-play-state: paused;
@@ -46,6 +47,13 @@
   & > span:has([data-intro-target]) {
     animation: none;
   }
+}
+
+@utility letters-emerge {
+  --letter-clip: none;
+  --letter-keyframes: letter-emerge;
+  --letter-duration: 1.4s;
+  --letter-stagger: 150ms;
 }
 
 @utility scroll-reveal {
@@ -115,6 +123,44 @@
 @keyframes letter-rise {
   from {
     transform: translate3d(0, 130%, 0);
+  }
+}
+
+@keyframes letter-emerge {
+  0% {
+    opacity: 0;
+    color: var(--color-sweep-sky);
+    filter: blur(0.08em);
+    translate: calc(var(--side, 0) * -0.22em) 0;
+    text-shadow:
+      0 0 0.04em transparent,
+      0 0 0.16em transparent;
+  }
+  30% {
+    opacity: 1;
+    color: var(--color-sweep-sky);
+    text-shadow:
+      0 0 0.04em color-mix(in srgb, var(--color-sweep-sky) 55%, transparent),
+      0 0 0.16em color-mix(in srgb, var(--color-sweep-sky) 30%, transparent);
+  }
+  50% {
+    color: var(--color-sweep-pink);
+    text-shadow:
+      0 0 0.04em color-mix(in srgb, var(--color-sweep-pink) 55%, transparent),
+      0 0 0.16em color-mix(in srgb, var(--color-sweep-pink) 30%, transparent);
+  }
+  70% {
+    color: var(--color-sweep-orange);
+    filter: blur(0);
+    translate: 0 0;
+    text-shadow:
+      0 0 0.04em color-mix(in srgb, var(--color-sweep-orange) 50%, transparent),
+      0 0 0.16em color-mix(in srgb, var(--color-sweep-orange) 25%, transparent);
+  }
+  100% {
+    text-shadow:
+      0 0 0.04em transparent,
+      0 0 0.16em transparent;
   }
 }
 
