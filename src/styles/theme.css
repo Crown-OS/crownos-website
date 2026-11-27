@@ -15,6 +15,11 @@
   --color-muted: #aaaaaa;
   --color-muted-strong: rgb(255 255 255 / 0.75);
 
+  --color-paper: #f2f2f2;
+  --color-paper-ink: #0b0b0c;
+  --color-paper-muted: #6e6e73;
+  --color-paper-line: rgb(11 11 12 / 0.12);
+
   --color-sweep-sky: #82bcff;
   --color-sweep-blue: #2483ff;
   --color-sweep-pink: #ff66f4;
