@@ -3,8 +3,8 @@
   --badge-tracking: -0.01em;
   --sweep-base: color-mix(
     in srgb,
-    var(--color-ink) 60%,
-    var(--color-foreground)
+    var(--color-foreground) 60%,
+    var(--color-ink)
   );
   font-family: var(--font-inter);
   font-variation-settings: "opsz" 32;
@@ -21,8 +21,7 @@
   color: var(--sweep-base);
   text-shadow: none;
   background:
-    linear-gradient(var(--color-foreground), var(--color-foreground))
-    padding-box,
+    linear-gradient(var(--color-ink), var(--color-ink)) padding-box,
     linear-gradient(
       90deg,
       var(--color-sweep-sky),
