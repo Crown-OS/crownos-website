@@ -1,4 +1,5 @@
 import { findAuthor, type PostMeta } from "./blog";
+import { canonicalSummary, knowledgeCopy, knowledgePath } from "./knowledge";
 import { site } from "./site";
 import { teamMembers } from "./team";
 
@@ -35,6 +36,7 @@ export const homeStructuredData = {
     },
     {
       "@type": "SoftwareApplication",
+      "@id": absolute("/#software"),
       name: site.name,
       description: site.description,
       url: site.url,
@@ -49,6 +51,24 @@ export const homeStructuredData = {
       ...(creator && {
         author: person(creator.name, creator.links.portfolio),
       }),
+    },
+  ],
+};
+
+export const knowledgeStructuredData = {
+  ...homeStructuredData,
+  "@graph": [
+    ...homeStructuredData["@graph"],
+    {
+      "@type": "WebPage",
+      "@id": absolute(knowledgePath),
+      url: absolute(knowledgePath),
+      name: knowledgeCopy.metaTitle,
+      description: knowledgeCopy.metaDescription,
+      abstract: canonicalSummary,
+      isPartOf: { "@id": absolute("/#website") },
+      about: { "@id": absolute("/#software") },
+      inLanguage: "en",
     },
   ],
 };
