@@ -1,5 +1,5 @@
 import type { HorizonGlowGeometry } from "@/shaders/horizon-glow";
-import { discordInviteUrl } from "./community";
+import { discordInviteUrl, linkedinUrl, xUrl, youtubeUrl } from "./community";
 import { latestIsoUrl } from "./download";
 import { blogPath, knowledgePath } from "./routes";
 
@@ -44,6 +44,9 @@ export const footer = {
       title: "Community",
       links: [
         { label: "Discord", href: discordInviteUrl },
+        { label: "X", href: xUrl },
+        { label: "YouTube", href: youtubeUrl },
+        { label: "LinkedIn", href: linkedinUrl },
         { label: "GitHub", href: "https://github.com/Crown-OS" },
       ],
     },
