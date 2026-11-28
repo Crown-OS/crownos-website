@@ -70,3 +70,90 @@
     background-position: 0 0;
   }
 }
+
+@property --sweep-edge {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 144.44%;
+}
+
+@utility scroll-sweep {
+  --sweep-band: 44.44%;
+  --sweep-dim: rgb(255 255 255 / 0.14);
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      --at-lit: calc(var(--sweep-edge) - var(--sweep-band));
+      --at-orange: calc(var(--sweep-edge) - var(--sweep-band) * 0.75);
+      --at-pink: calc(var(--sweep-edge) - var(--sweep-band) * 0.55);
+      --at-sky: calc(var(--sweep-edge) - var(--sweep-band) * 0.35);
+      background-image: linear-gradient(
+        90deg,
+        currentColor var(--at-lit),
+        var(--color-sweep-orange) var(--at-orange),
+        var(--color-sweep-pink) var(--at-pink),
+        transparent var(--at-sky)
+      );
+      background-size: var(--row-width, 100%) 100%;
+      background-position: calc(var(--row-x, 0px) * -1) 0;
+      background-repeat: no-repeat;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: scroll-sweep linear both;
+      animation-timeline: view();
+      animation-range: cover 6vh cover 32vh;
+
+      &::before,
+      &::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-size: inherit;
+        background-position: inherit;
+        background-repeat: inherit;
+        background-clip: text;
+        -webkit-background-clip: text;
+        pointer-events: none;
+      }
+
+      &::before {
+        background-image: linear-gradient(
+          90deg,
+          transparent var(--at-pink),
+          var(--color-sweep-sky) var(--at-sky),
+          var(--sweep-dim) var(--sweep-edge)
+        );
+        filter: blur(8px);
+      }
+
+      &::after {
+        background-image: linear-gradient(
+          90deg,
+          transparent var(--at-lit),
+          color-mix(in srgb, var(--color-sweep-orange) 50%, transparent)
+            var(--at-orange),
+          color-mix(in srgb, var(--color-sweep-pink) 55%, transparent)
+            var(--at-pink),
+          color-mix(in srgb, var(--color-sweep-sky) 55%, transparent)
+            var(--at-sky),
+          transparent var(--sweep-edge)
+        );
+        filter: blur(0.25em);
+      }
+    }
+  }
+}
+
+@keyframes scroll-sweep {
+  from {
+    --sweep-edge: 0%;
+  }
+  to {
+    --sweep-edge: calc(100% + var(--sweep-band));
+  }
+}

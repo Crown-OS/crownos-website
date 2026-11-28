@@ -68,15 +68,6 @@
   }
 }
 
-@utility scroll-letter {
-  --glow-near: 0 0 0.25em;
-  --glow-far: 0 0 0.9em;
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: scroll-letter-light 1s linear both paused;
-  }
-}
-
 @utility stack-layer-reveal {
   @supports (animation-timeline: view()) {
     animation: stack-layer-out var(--ease-out-expo) both;
@@ -169,45 +160,5 @@
     opacity: 0;
     transform: translate3d(0, 1.5rem, 0) scaleY(1.9);
     filter: blur(10px);
-  }
-}
-
-@keyframes scroll-letter-light {
-  0% {
-    color: rgb(255 255 255 / 0.14);
-    filter: blur(8px);
-    text-shadow:
-      var(--glow-near) transparent,
-      var(--glow-far) transparent;
-  }
-  35% {
-    color: var(--color-sweep-sky);
-    text-shadow:
-      var(--glow-near)
-      color-mix(in srgb, var(--color-sweep-sky) 55%, transparent),
-      var(--glow-far)
-      color-mix(in srgb, var(--color-sweep-sky) 30%, transparent);
-  }
-  55% {
-    color: var(--color-sweep-pink);
-    text-shadow:
-      var(--glow-near)
-      color-mix(in srgb, var(--color-sweep-pink) 55%, transparent),
-      var(--glow-far)
-      color-mix(in srgb, var(--color-sweep-pink) 30%, transparent);
-  }
-  75% {
-    color: var(--color-sweep-orange);
-    filter: blur(0);
-    text-shadow:
-      var(--glow-near)
-      color-mix(in srgb, var(--color-sweep-orange) 50%, transparent),
-      var(--glow-far)
-      color-mix(in srgb, var(--color-sweep-orange) 25%, transparent);
-  }
-  100% {
-    text-shadow:
-      var(--glow-near) transparent,
-      var(--glow-far) transparent;
   }
 }

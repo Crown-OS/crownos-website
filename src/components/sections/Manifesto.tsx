@@ -1,4 +1,4 @@
-import { ScrollLetters } from "@/components/motion/ScrollLetters";
+import { ScrollSweep } from "@/components/motion/ScrollSweep";
 import { manifestoCopy } from "@/data/manifesto";
 
 export function Manifesto() {
@@ -11,7 +11,7 @@ export function Manifesto() {
       <h2 id="why-title" className="sr-only">
         {manifestoCopy.label}
       </h2>
-      <ScrollLetters
+      <ScrollSweep
         lines={manifestoCopy.statementLines}
         className="mx-auto w-[96%] text-[3.2rem] leading-[1.1] font-normal tracking-[-0.022em] text-center text-balance [font-optical-sizing:auto] text-white md:text-[5rem] lg:text-[min(5.6rem,4.3vw)]"
       />

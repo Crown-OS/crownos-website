@@ -46,7 +46,7 @@ const firaCode = Fira_Code({
 });
 
 const NO_SCRIPT_STYLE =
-  ":root{overflow:visible!important}.intro{display:none}[data-intro-target]{opacity:1!important}[data-reveal],.split-letter>span,.text-sweep{animation-play-state:running!important}.scroll-letter{animation:none!important}";
+  ":root{overflow:visible!important}.intro{display:none}[data-intro-target]{opacity:1!important}[data-reveal],.split-letter>span,.text-sweep{animation-play-state:running!important}.scroll-sweep{animation:none!important}";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

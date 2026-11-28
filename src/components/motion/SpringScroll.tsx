@@ -87,16 +87,16 @@ export function SpringScroll() {
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY))
         return;
-      if (isScrollLocked()) return;
-      if (hasOwnVerticalScroll(event.target, event.deltaY)) return;
-      event.preventDefault();
       if (!frame) {
+        if (isScrollLocked()) return;
+        if (hasOwnVerticalScroll(event.target, event.deltaY)) return;
         spring = { position: window.scrollY, velocity: 0 };
         target = window.scrollY;
         writtenPosition = window.scrollY;
         previousTime = performance.now();
         frame = requestAnimationFrame(tick);
       }
+      event.preventDefault();
       target = Math.min(
         Math.max(target + wheelDeltaPixels(event), 0),
         maxScroll(),
