@@ -10,10 +10,12 @@ import { readingMinutes } from "./reading-time";
 const BLOG_ROOT = path.join(process.cwd(), "src", "content", "blog");
 const MDX_EXTENSION = ".mdx";
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const FRONTMATTER_BLOCK = /^---\r?\n[\s\S]*?\r?\n---\r?\n/;
 
 export type Post = {
   meta: PostMeta;
   headings: PostHeading[];
+  body: string;
   Content: MDXContent;
 };
 
@@ -42,6 +44,7 @@ async function loadPost(slug: string): Promise<Post> {
       readingMinutes: readingMinutes(raw),
     },
     headings: extractPostHeadings(raw),
+    body: raw.replace(FRONTMATTER_BLOCK, "").trim(),
     Content,
   };
 }

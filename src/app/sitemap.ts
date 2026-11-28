@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { knowledgePath } from "@/data/knowledge";
+import { blogPath, knowledgePath, postPath } from "@/data/routes";
 import { site } from "@/data/site";
 import { loadPostMetas } from "@/util/blog";
 
@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(latestPostDate && { lastModified: latestPostDate }),
     },
     {
-      url: absolute("/blog"),
+      url: absolute(blogPath),
       changeFrequency: "weekly",
       priority: 0.8,
       ...(latestPostDate && { lastModified: latestPostDate }),
@@ -29,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(latestPostDate && { lastModified: latestPostDate }),
     },
     ...posts.map(({ slug, date }) => ({
-      url: absolute(`/blog/${slug}`),
+      url: absolute(postPath(slug)),
       lastModified: date,
       changeFrequency: "monthly" as const,
       priority: 0.6,

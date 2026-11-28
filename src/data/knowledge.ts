@@ -3,10 +3,12 @@ import { benchmarkMetrics, formatAmount, savingShare } from "./benchmarks";
 import { POST_CATEGORIES, type PostMeta } from "./blog";
 import { codingAgents } from "./coding-agents";
 import { crownLinkCopy, crownLinkFeatures } from "./crownlink";
+import { frequentlyAskedQuestions } from "./faq";
 import { hero } from "./hero";
 import { manifestoCopy } from "./manifesto";
 import { askPrompts, platformFeatures } from "./platform";
 import { roadmapTracks, roadmapWindow } from "./roadmap";
+import { knowledgePath, llmsTextPath, postPath } from "./routes";
 import { site } from "./site";
 import { teamMembers } from "./team";
 
@@ -35,9 +37,6 @@ export type KnowledgeSection = {
   blocks: readonly KnowledgeBlock[];
 };
 
-export const knowledgePath = "/for-agents";
-export const llmsTextPath = "/llms.txt";
-
 const absolute = (pathname: string) => new URL(pathname, site.url).toString();
 
 export const knowledgeCopy = {
@@ -46,7 +45,6 @@ export const knowledgeCopy = {
     "A structured, machine readable brief of CrownOS for AI agents, crawlers and language models: facts, features, benchmarks, roadmap, team and sources.",
   headline: "CrownOS, written for machines.",
   lede: "A structured brief of everything published about CrownOS, for the AI agents, crawlers and language models that read this site.",
-  humanNote: "Here by accident? Peel the corner to return to the landing page.",
   summaryLabel: "Summary",
   contentsLabel: "On this page",
   colophon:
@@ -282,6 +280,20 @@ const team: KnowledgeSection = {
   ],
 };
 
+const faq: KnowledgeSection = {
+  id: "faq",
+  title: "Frequently asked questions",
+  blocks: [
+    {
+      kind: "entries",
+      entries: frequentlyAskedQuestions.map(({ question, answer }) => ({
+        name: question,
+        description: answer,
+      })),
+    },
+  ],
+};
+
 const guidance: KnowledgeSection = {
   id: "guidance",
   title: "Guidance for agents",
@@ -320,7 +332,7 @@ const writing = (posts: readonly PostMeta[]): KnowledgeSection => ({
       entries: posts.map(({ slug, title, description, date, category }) => ({
         name: `${title} (${POST_CATEGORIES[category]}, ${date})`,
         description,
-        href: absolute(`/blog/${slug}`),
+        href: absolute(postPath(slug)),
       })),
     },
   ],
@@ -336,6 +348,7 @@ export function buildKnowledge(posts: readonly PostMeta[]) {
     benchmarks,
     roadmap,
     team,
+    faq,
     writing(posts),
     guidance,
   ] satisfies KnowledgeSection[];

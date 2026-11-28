@@ -1,6 +1,7 @@
 import type { HorizonGlowGeometry } from "@/shaders/horizon-glow";
 import { discordInviteUrl } from "./community";
 import { latestIsoUrl } from "./download";
+import { blogPath, knowledgePath } from "./routes";
 
 export type NavLink = { label: string; href: string };
 export type FooterColumn = { title: string; links: NavLink[] };
@@ -34,8 +35,9 @@ export const footer = {
     {
       title: "Company",
       links: [
-        { label: "Blog", href: "/blog" },
+        { label: "Blog", href: blogPath },
         { label: "Team", href: "/#team" },
+        { label: "For agents", href: knowledgePath },
       ],
     },
     {

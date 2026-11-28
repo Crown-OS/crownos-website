@@ -1,19 +1,24 @@
 import { FeaturedPostCard } from "@/components/blog/FeaturedPostCard";
 import { PostGrid } from "@/components/blog/PostGrid";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { blogCopy } from "@/data/blog";
+import { blogPath } from "@/data/routes";
+import { blogStructuredData } from "@/data/structured-data";
 import { loadPostMetas } from "@/util/blog";
 import { pageMetadata } from "@/util/page-metadata";
 
 export const metadata = pageMetadata({
   title: blogCopy.metaTitle,
   description: blogCopy.metaDescription,
-  path: "/blog",
+  path: blogPath,
 });
 
 export default async function BlogPage() {
-  const [featuredPost, ...latestPosts] = await loadPostMetas();
+  const posts = await loadPostMetas();
+  const [featuredPost, ...latestPosts] = posts;
   return (
     <div className="relative isolate mx-auto max-w-360 px-gutter pt-28 pb-24 md:pt-36">
+      <JsonLd data={blogStructuredData(posts)} />
       <span aria-hidden="true" className="blog-hero-grid" />
       <header className="relative grid justify-items-center gap-6 text-center">
         <span className="flex items-center gap-2.5 text-[1.0625rem] tracking-[-0.011em] text-muted md:text-lg">

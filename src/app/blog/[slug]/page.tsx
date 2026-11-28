@@ -5,6 +5,7 @@ import { PostHeader } from "@/components/blog/PostHeader";
 import { proseComponents } from "@/components/blog/proseComponents";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { findAuthor, POST_CATEGORIES } from "@/data/blog";
+import { postMarkdownPath, postPath } from "@/data/routes";
 import { postStructuredData } from "@/data/structured-data";
 import { findPost, loadPosts } from "@/util/blog";
 import { pageMetadata } from "@/util/page-metadata";
@@ -29,7 +30,8 @@ export async function generateMetadata({
     ...pageMetadata({
       title: meta.title,
       description: meta.description,
-      path: `/blog/${meta.slug}`,
+      path: postPath(meta.slug),
+      markdownPath: postMarkdownPath(meta.slug),
       openGraph: {
         type: "article",
         publishedTime: meta.date,

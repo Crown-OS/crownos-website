@@ -1,12 +1,9 @@
-import { buildKnowledge } from "@/data/knowledge";
-import { loadPostMetas } from "@/util/blog";
-import { knowledgeToMarkdown } from "@/util/knowledge-markdown";
+import { loadPosts } from "@/util/blog";
+import { llmsIndex } from "@/util/llms-text";
+import { textResponse } from "@/util/text-response";
 
 export const dynamic = "force-static";
 
 export async function GET() {
-  const markdown = knowledgeToMarkdown(buildKnowledge(await loadPostMetas()));
-  return new Response(markdown, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
-  });
+  return textResponse(llmsIndex(await loadPosts()), "text/plain");
 }
