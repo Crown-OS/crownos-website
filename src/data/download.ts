@@ -18,7 +18,7 @@ export const latestRelease = {
   signature: `${DOWNLOAD_ORIGIN}/latest.sig`,
   checksum: `${DOWNLOAD_ORIGIN}/latest.sha256`,
   notes: "https://github.com/Crown-OS/crownos-iso/releases/latest",
-  fileNamePattern: "crownos-<date>-x86_64.iso",
+  fileNamePattern: "crownos-*-x86_64.iso",
 } as const;
 
 export const signingKey = {

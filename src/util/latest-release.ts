@@ -18,6 +18,9 @@ const RELEASE_DATE = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
+const isValidDate = (value: unknown): value is string =>
+  typeof value === "string" && !Number.isNaN(Date.parse(value));
+
 function parseRelease(value: unknown): LatestRelease | null {
   if (!value || typeof value !== "object") return null;
   const { name, size, sha256, published } = value as Record<string, unknown>;
@@ -28,7 +31,7 @@ function parseRelease(value: unknown): LatestRelease | null {
     name,
     size,
     sha256,
-    published: typeof published === "string" ? published : null,
+    published: isValidDate(published) ? published : null,
   };
 }
 
