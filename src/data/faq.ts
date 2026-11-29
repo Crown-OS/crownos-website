@@ -42,6 +42,6 @@ export const frequentlyAskedQuestions: readonly Question[] = [
   },
   {
     question: `How do I install ${site.name}?`,
-    answer: `Download the latest ISO from ${site.download}, write it to a USB drive and boot from it. Installation takes under five minutes.`,
+    answer: `Download the latest ISO from ${site.downloadPage}, write it to a USB drive and boot from it. Installation takes under five minutes.`,
   },
 ];

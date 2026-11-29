@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { blogPath, knowledgePath, postPath } from "@/data/routes";
+import { blogPath, downloadPath, knowledgePath, postPath } from "@/data/routes";
 import { site } from "@/data/site";
 import { loadPostMetas } from "@/util/blog";
 
@@ -21,6 +21,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
       ...(latestPostDate && { lastModified: latestPostDate }),
+    },
+    {
+      url: absolute(downloadPath),
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: absolute(knowledgePath),

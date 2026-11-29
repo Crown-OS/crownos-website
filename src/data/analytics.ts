@@ -1,3 +1,5 @@
+import { type Mirror, primaryMirror } from "./download";
+
 export const analytics = {
   domain: "crownos.org",
   proxyPrefix: "/a",
@@ -23,5 +25,10 @@ export const trackedClick = (
   ),
 });
 
-export const downloadIsoClick = (placement: string) =>
-  trackedClick(analytics.goals.downloadIso, { placement });
+export type DownloadPlacement = "hero" | "footer" | "download-page" | "mirrors";
+
+export const downloadIsoClick = (
+  placement: DownloadPlacement,
+  mirror: Pick<Mirror, "name"> = primaryMirror,
+) =>
+  trackedClick(analytics.goals.downloadIso, { placement, mirror: mirror.name });

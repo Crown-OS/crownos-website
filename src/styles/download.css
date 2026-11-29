@@ -1,0 +1,54 @@
+@utility download-hero-drift {
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: download-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@utility download-hero-glow {
+  position: absolute;
+  top: -6rem;
+  left: 50%;
+  z-index: -1;
+  width: min(64rem, 100vw);
+  height: 36rem;
+  translate: -50% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      45% 55% at 50% 0%,
+      color-mix(in srgb, var(--color-sweep-blue) 20%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      28% 38% at 66% 8%,
+      color-mix(in srgb, var(--color-sweep-pink) 10%, transparent),
+      transparent
+    );
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: download-glow-fade linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+  }
+}
+
+@keyframes download-drift {
+  to {
+    translate: -50% 12rem;
+    opacity: 0.4;
+  }
+}
+
+@keyframes download-glow-fade {
+  to {
+    translate: -50% 6rem;
+    opacity: 0;
+  }
+}
