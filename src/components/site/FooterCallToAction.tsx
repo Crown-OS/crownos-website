@@ -1,6 +1,7 @@
 import { DiscIcon } from "@/components/icons/DiscIcon";
 import { DiscordIcon } from "@/components/icons/DiscordIcon";
 import { ArrowButton } from "@/components/ui/ArrowButton";
+import { downloadIsoClick } from "@/data/analytics";
 import { discordInviteUrl } from "@/data/community";
 import { latestIsoUrl } from "@/data/download";
 import { footer } from "@/data/footer";
@@ -32,6 +33,7 @@ export function FooterCallToAction() {
           </ArrowButton>
           <ArrowButton
             href={latestIsoUrl}
+            {...downloadIsoClick("footer")}
             hasBeam
             icon={<DiscIcon className="size-5" />}
           >

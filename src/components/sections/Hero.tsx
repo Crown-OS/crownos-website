@@ -4,6 +4,7 @@ import { DiscordIcon } from "@/components/icons/DiscordIcon";
 import { SplitLetters } from "@/components/motion/SplitLetters";
 import { ArrowButton } from "@/components/ui/ArrowButton";
 import { SweepSlogan } from "@/components/ui/SweepSlogan";
+import { downloadIsoClick } from "@/data/analytics";
 import { discordInviteUrl } from "@/data/community";
 import { latestIsoUrl } from "@/data/download";
 import { delayStyle, entranceDelay } from "@/data/entrance";
@@ -86,6 +87,7 @@ export function Hero() {
           </ArrowButton>
           <ArrowButton
             href={latestIsoUrl}
+            {...downloadIsoClick("hero")}
             hasBeam
             icon={<DiscIcon className="size-5" />}
           >
