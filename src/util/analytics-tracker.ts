@@ -7,21 +7,34 @@ import {
 
 type Tracker = typeof import("@plausible-analytics/tracker");
 
+const MIDDLE_BUTTON = 1;
+
 let tracker: Promise<Tracker> | null = null;
 
-export function loadTracker() {
-  tracker ??= import("@plausible-analytics/tracker").then((module) => {
-    module.init({
-      domain: analytics.domain,
-      endpoint: analyticsEndpoint,
-      outboundLinks: true,
-      fileDownloads: true,
-      logging: false,
-    });
-    return module;
+const ignoreFailure = () => {};
+
+function initTracker(module: Tracker) {
+  module.init({
+    domain: analytics.domain,
+    endpoint: analyticsEndpoint,
+    outboundLinks: true,
+    fileDownloads: true,
+    logging: false,
   });
+  return module;
+}
+
+export function loadTracker() {
+  tracker ??= import("@plausible-analytics/tracker")
+    .then(initTracker)
+    .catch((error: unknown) => {
+      tracker = null;
+      throw error;
+    });
   return tracker;
 }
+
+export const preloadTracker = () => void loadTracker().catch(ignoreFailure);
 
 function clickProps(element: Element) {
   const props: Record<string, string> = {};
@@ -37,5 +50,11 @@ export function trackTaggedClick(event: MouseEvent) {
   const name = element?.getAttribute(ANALYTICS_EVENT_ATTRIBUTE);
   if (!element || !name) return;
   const props = clickProps(element);
-  loadTracker().then(({ track }) => track(name, { props }));
+  loadTracker()
+    .then(({ track }) => track(name, { props }))
+    .catch(ignoreFailure);
+}
+
+export function trackTaggedMiddleClick(event: MouseEvent) {
+  if (event.button === MIDDLE_BUTTON) trackTaggedClick(event);
 }
