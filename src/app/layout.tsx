@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import localFont from "next/font/local";
 import { SpringScroll } from "@/components/motion/SpringScroll";
+import { Analytics } from "@/components/site/Analytics";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <SpringScroll />
         {children}
+        <Analytics />
       </body>
     </html>
   );
