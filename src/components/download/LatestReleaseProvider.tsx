@@ -23,7 +23,7 @@ export function LatestReleaseProvider({
 
   useEffect(() => {
     let isCurrent = true;
-    fetchLatestRelease().then((fresh) => {
+    fetchLatestRelease("no-cache").then((fresh) => {
       if (isCurrent && fresh) setRelease(fresh);
     });
     return () => {

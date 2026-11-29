@@ -35,9 +35,12 @@ function parseRelease(value: unknown): LatestRelease | null {
   };
 }
 
-export async function fetchLatestRelease(): Promise<LatestRelease | null> {
+export async function fetchLatestRelease(
+  cache?: RequestCache,
+): Promise<LatestRelease | null> {
   try {
     const response = await fetch(latestRelease.json, {
+      cache,
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
     return response.ok ? parseRelease(await response.json()) : null;

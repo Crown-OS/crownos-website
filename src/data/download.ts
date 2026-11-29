@@ -106,7 +106,7 @@ export const installSteps = [
   {
     title: "Write the USB drive",
     body: "Use a drive of 8 GB or more. Everything on it is erased. On Linux, write it with dd; on Windows or macOS, use a tool such as Fedora Media Writer or balenaEtcher.",
-    command: `sudo dd if=${ISO_NAME_TOKEN} of=/dev/sdX bs=4M status=progress oflag=sync`,
+    command: `sudo dd of=/dev/sdX bs=4M status=progress oflag=sync < ${ISO_NAME_TOKEN}`,
   },
   {
     title: "Boot from it",
