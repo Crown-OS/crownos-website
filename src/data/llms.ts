@@ -46,7 +46,11 @@ export const llmsOptionalLinks: readonly LlmsLink[] = [
     href: site.repository,
     note: `The ${site.name} organization on GitHub.`,
   },
-  { title: "Download", href: site.download, note: "The latest ISO." },
+  {
+    title: "Download",
+    href: site.downloadPage,
+    note: "The latest signed ISO, its mirrors and how to verify and install it.",
+  },
   {
     title: "Community",
     href: site.community,
