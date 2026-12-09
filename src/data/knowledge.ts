@@ -51,7 +51,7 @@ export const knowledgeCopy = {
     "Generated at build time from the same data that renders crownos.org, so this page and the landing page never disagree.",
 } as const;
 
-export const canonicalSummary = `${site.name} is an open source, agent native desktop operating system built on Arch Linux and the CachyOS kernel. It ships its own Rust Wayland compositor (Crownpositor), its own GPU accelerated UI toolkit (CrownUI), a built in local agent, and CrownLink for phone and tablet continuity. It idles around ${formatAmount(benchmarkMetrics[0]?.crownos ?? 1.1, "GB")} of memory after login and is licensed under the GPL.`;
+export const canonicalSummary = `${site.name} is an open source, agent native desktop operating system built on Arch Linux. It ships its own Rust Wayland compositor (Crownpositor), its own GPU accelerated UI toolkit (CrownUI), a built in local agent, and CrownLink for phone and tablet continuity. It idles around ${formatAmount(benchmarkMetrics[0]?.crownos ?? 1.1, "GB")} of memory after login and is licensed under the GPL.`;
 
 export const knowledgeActions = {
   primary: { label: "Read llms.txt", href: llmsTextPath },
@@ -76,7 +76,7 @@ const identity: KnowledgeSection = {
         },
         { term: "Release stage", value: hero.badge },
         { term: "Base", value: "Arch Linux, rolling release" },
-        { term: "Kernel", value: "linux-cachyos (the CachyOS kernel)" },
+        { term: "Kernel", value: "linux, the Arch Linux kernel" },
         {
           term: "Compositor",
           value: "Crownpositor, a Wayland compositor written in Rust",

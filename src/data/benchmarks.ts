@@ -12,8 +12,7 @@ export type BenchmarkMetric = {
 
 export const benchmarkCopy = {
   headline: "Engineered for Performance",
-  subline:
-    "Built on the CachyOS kernel, with our own compositor and our own memory efficient UI toolkit, CrownUI, to keep the system light and smooth.",
+  subline: "Crownpositor and CrownUI keep the desktop light and responsive.",
 } as const;
 
 export const benchmarkMetrics: readonly BenchmarkMetric[] = [
@@ -23,7 +22,7 @@ export const benchmarkMetrics: readonly BenchmarkMetric[] = [
     unit: "GB",
     crownos: 1.1,
     summary: "after login",
-    note: "Memory usage at idle after login on a fresh install. Average of 10 runs on a Lenovo Legion 5 Slim, 16 GB RAM.",
+    note: "Idle memory after login on a fresh install of an earlier CrownOS beta. Average of 10 runs on a Lenovo Legion 5 Slim, 16 GB RAM.",
     competitors: [
       { id: "windows", name: "Windows 11", value: 3.6 },
       { id: "ubuntu", name: "Ubuntu GNOME", value: 2.4 },

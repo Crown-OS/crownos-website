@@ -7,7 +7,7 @@ export const hero = {
   slogan: {
     lead: "An",
     emphasis: "agent native",
-    trail: "desktop OS built on the CachyOS kernel",
+    trail: "desktop OS built on Arch Linux",
   },
   laptop: {
     label: "A CrownOS laptop, open to the desktop, seen from the front",
