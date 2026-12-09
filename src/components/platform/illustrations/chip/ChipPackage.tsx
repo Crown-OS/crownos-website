@@ -116,10 +116,8 @@ const CACHE_HATCHES = Array.from(
   .join("");
 
 const MARKINGS = [
-  { text: "CACHYOS", x: SIZE / 2, y: 29.6, size: 1.9 },
-  { text: "LINUX-CACHYOS · 1000 HZ", x: SIZE / 2, y: 31, size: 0.8 },
-  { text: "THINLTO · AUTOFDO · PROPELLER", x: SIZE / 2, y: 12.2, size: 0.8 },
-  { text: "X86-64-V3 · ZEN 4", x: 11.6, y: SIZE / 2, size: 0.8, rotate: -90 },
+  { text: "LINUX", x: SIZE / 2, y: 29.6, size: 1.9 },
+  { text: "X86-64", x: 11.6, y: SIZE / 2, size: 0.8, rotate: -90 },
 ] as const;
 
 function HeatSpreader({ sweep }: { sweep: string }) {
@@ -195,7 +193,7 @@ export function ChipPackage() {
     <svg
       viewBox={CHIP_VIEWBOX}
       role="img"
-      aria-label="A CachyOS-tuned processor seen face on, with cores, cache and traces"
+      aria-label="A processor seen face on, with cores, cache and traces"
       className="block size-full select-none"
     >
       <g transform={PACKAGE_TRANSFORM}>

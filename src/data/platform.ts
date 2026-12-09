@@ -27,9 +27,8 @@ export const platformFeatures: readonly PlatformFeature[] = [
     span: "wide",
   },
   {
-    title: "CachyOS kernel",
-    description:
-      "linux-cachyos with a tuned EEVDF scheduler and ThinLTO builds keeps the desktop responsive under load.",
+    title: "Arch Linux base",
+    description: "CrownOS uses pacman and the standard Arch Linux tooling.",
     illustration: "kernel",
     span: "narrow",
     textAlign: "center",
@@ -37,7 +36,7 @@ export const platformFeatures: readonly PlatformFeature[] = [
   {
     title: "Always up to date",
     description:
-      "A rolling release with on-device package builds for acceleration on CPU instructions.",
+      "A rolling release with system updates from Arch Linux and CrownOS.",
     illustration: "updates",
     span: "narrow",
   },

@@ -3,20 +3,20 @@ import { MockPanel } from "../MockPanel";
 
 const PACKAGES = [
   {
-    name: "linux-cachyos",
-    version: "7.2.9 · znver4",
+    name: "linux",
+    version: "7.3.7",
     state: "done",
     indent: "0%",
   },
   {
     name: "crownos",
-    version: "2026.11.15 · znver4",
+    version: "0.6.0",
     state: "running",
     indent: "9%",
   },
   {
     name: "davinci-resolve",
-    version: "21.1 · znver4",
+    version: "21.1",
     state: "waiting",
     indent: "16%",
   },

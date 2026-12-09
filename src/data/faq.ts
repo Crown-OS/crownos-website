@@ -18,7 +18,7 @@ export const frequentlyAskedQuestions: readonly Question[] = [
   },
   {
     question: `What is ${site.name} based on?`,
-    answer: `${site.name} is a rolling release built on Arch Linux with the CachyOS kernel (linux-cachyos). It keeps pacman and the usual Arch tooling, and adds its own Rust Wayland compositor, Crownpositor, and its own GPU accelerated UI toolkit, CrownUI.`,
+    answer: `${site.name} is a rolling release built on Arch Linux. It keeps pacman and the usual Arch tooling, and adds its own Rust Wayland compositor, Crownpositor, and its own GPU accelerated UI toolkit, CrownUI.`,
   },
   {
     question: `How much memory does ${site.name} use?`,
