@@ -5,6 +5,7 @@ export type DeviceSignals = {
   userAgent: string;
   platform: string | null;
   architecture: string | null;
+  bitness?: string;
   isMobile: boolean;
   touchPoints: number;
   renderer: string | null;
@@ -18,7 +19,7 @@ export type Recommendation = {
 
 const ARM_ARCHITECTURE = /^arm/i;
 const HANDHELD = /Android|iPhone|iPad|iPod|Mobile|CrOS/i;
-const ADRENO = /Adreno|Snapdragon|Qualcomm/i;
+const SNAPDRAGON_X = /\b(?:Adreno(?:\s*\(TM\))?|Snapdragon)\s+X(?:\d|\b)/i;
 const APPLE_CHIP = /Apple M\d/i;
 const INTEL_MAC_GPU = /Intel|AMD|Radeon|NVIDIA|GeForce/i;
 const ARM_USER_AGENT = /aarch64|arm64/i;
@@ -59,10 +60,10 @@ function recommendMac({
 
 export function recommendOption(signals: DeviceSignals): Recommendation | null {
   const host = hostOf(signals);
-  if (!host) return null;
+  if (!host || signals.bitness === "32") return null;
   if (host === "macos") return recommendMac(signals);
   const { architecture, renderer, userAgent } = signals;
-  if (renderer && ADRENO.test(renderer))
+  if (renderer && SNAPDRAGON_X.test(renderer))
     return { optionId: "snapdragon", host, isCertain: true };
   const isArm = architecture
     ? ARM_ARCHITECTURE.test(architecture)
@@ -70,7 +71,7 @@ export function recommendOption(signals: DeviceSignals): Recommendation | null {
   return {
     optionId: isArm ? `${host}-arm` : `${host}-x86`,
     host,
-    isCertain: Boolean(architecture),
+    isCertain: Boolean(architecture && signals.bitness === "64"),
   };
 }
 
@@ -79,7 +80,7 @@ type UserAgentData = {
   platform: string;
   getHighEntropyValues: (
     hints: string[],
-  ) => Promise<{ architecture?: string; platform?: string }>;
+  ) => Promise<{ architecture?: string; bitness?: string }>;
 };
 
 function readRenderer() {
@@ -103,23 +104,25 @@ async function readArchitecture(data: UserAgentData | undefined) {
     setTimeout(resolve, CLIENT_HINT_TIMEOUT_MS, null),
   );
   const values = await Promise.race([
-    data.getHighEntropyValues(["architecture"]).catch(() => null),
+    data.getHighEntropyValues(["architecture", "bitness"]).catch(() => null),
     timeout,
   ]);
-  return values?.architecture || null;
+  return values;
 }
 
 export async function readDeviceSignals(): Promise<DeviceSignals> {
   const { userAgentData } = navigator as Navigator & {
     userAgentData?: UserAgentData;
   };
-  const architecture = await readArchitecture(userAgentData);
+  const hints = await readArchitecture(userAgentData);
+  const architecture = hints?.architecture || null;
   const isPlainPc =
     architecture !== null && !ARM_ARCHITECTURE.test(architecture);
   return {
     userAgent: navigator.userAgent,
     platform: userAgentData?.platform ?? null,
     architecture,
+    bitness: hints?.bitness,
     isMobile: userAgentData?.mobile ?? false,
     touchPoints: navigator.maxTouchPoints,
     renderer: isPlainPc ? null : readRenderer(),

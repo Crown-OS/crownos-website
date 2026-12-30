@@ -41,7 +41,7 @@ export type PlatformRelease = {
 };
 
 const STANDARD_PLATFORM = "x86_64";
-const SAFE_FILE_NAME = /^[\w][\w.+-]*$/;
+const SAFE_FILE_NAME = /^\w[\w.+ -]*$/;
 const UNNAMED_FILE = "crownos-download";
 
 const unreleased: PlatformRelease = {
@@ -57,10 +57,19 @@ const unreleased: PlatformRelease = {
   image: null,
 };
 
-function fileNameOf(url: string) {
-  const name = new URL(url).pathname.split("/").at(-1) ?? "";
-  return SAFE_FILE_NAME.test(name) ? name : UNNAMED_FILE;
+export function fileNameOf(url: string, fallback = UNNAMED_FILE) {
+  try {
+    const name = decodeURIComponent(
+      new URL(url).pathname.split("/").at(-1) ?? "",
+    );
+    return SAFE_FILE_NAME.test(name) && !name.endsWith(" ") ? name : fallback;
+  } catch {
+    return fallback;
+  }
 }
+
+export const commandFileName = (name: string) =>
+  name.includes(" ") ? `"${name}"` : name;
 
 function catalogDownload(
   { url, mirrors, size, sha256, signature }: CatalogArtifact,

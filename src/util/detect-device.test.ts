@@ -22,12 +22,22 @@ const recommend = (signals: Partial<DeviceSignals>) => {
 const cases: [string, Partial<DeviceSignals>, unknown][] = [
   [
     "Windows on x86-64",
-    { userAgent: WINDOWS, platform: "Windows", architecture: "x86" },
+    {
+      userAgent: WINDOWS,
+      platform: "Windows",
+      architecture: "x86",
+      bitness: "64",
+    },
     ["windows-x86", true],
   ],
   [
     "Windows on ARM without a known GPU",
-    { userAgent: WINDOWS, platform: "Windows", architecture: "arm" },
+    {
+      userAgent: WINDOWS,
+      platform: "Windows",
+      architecture: "arm",
+      bitness: "64",
+    },
     ["windows-arm", true],
   ],
   [
@@ -46,7 +56,7 @@ const cases: [string, Partial<DeviceSignals>, unknown][] = [
   ],
   [
     "Linux on x86-64",
-    { userAgent: LINUX, platform: "Linux", architecture: "x86" },
+    { userAgent: LINUX, platform: "Linux", architecture: "x86", bitness: "64" },
     ["linux-x86", true],
   ],
   [
@@ -81,6 +91,26 @@ const cases: [string, Partial<DeviceSignals>, unknown][] = [
   ],
   ["Android phone", { userAgent: "Linux; Android 16", isMobile: true }, null],
   ["Chromebook", { userAgent: "X11; CrOS x86_64 16000.0.0" }, null],
+  [
+    "32-bit Windows",
+    { userAgent: WINDOWS, architecture: "x86", bitness: "32" },
+    null,
+  ],
+  [
+    "Unknown Windows bitness",
+    { userAgent: WINDOWS, architecture: "x86" },
+    ["windows-x86", false],
+  ],
+  [
+    "Older Adreno GPU",
+    {
+      userAgent: WINDOWS,
+      architecture: "arm",
+      bitness: "64",
+      renderer: "Qualcomm Adreno 690",
+    },
+    ["windows-arm", true],
+  ],
 ];
 
 for (const [name, signals, expected] of cases)

@@ -12,7 +12,11 @@ import {
 } from "@/data/download-guides";
 import { downloadOption } from "@/data/download-options";
 import { type HostId, hostNames } from "@/data/platforms";
-import { modelChoices, releasesFor } from "@/util/platform-release";
+import {
+  commandFileName,
+  modelChoices,
+  releasesFor,
+} from "@/util/platform-release";
 import { verificationSteps } from "@/util/verification-steps";
 import { GuideSection } from "./GuideSection";
 import { InstallSection } from "./InstallSection";
@@ -28,7 +32,10 @@ const IMAGE_PLACEHOLDER = "crownos-image.iso";
 const withFileName = (steps: readonly GuideStep[], fileName: string) =>
   steps.map((step) => ({
     ...step,
-    command: step.command?.replaceAll(FILE_NAME_TOKEN, fileName),
+    command: step.command?.replaceAll(
+      FILE_NAME_TOKEN,
+      commandFileName(fileName),
+    ),
   }));
 
 function useHost(hosts: readonly [HostId, ...HostId[]]) {
@@ -45,11 +52,34 @@ export function OptionDownload() {
   const option = downloadOption(useSelectedOptionId());
   const releases = useReleases();
   const [host, setHost] = useHost(option.hosts);
-  const [modelKey, setModelKey] = useState<string | null>(null);
+  const [selection, setSelection] = useState<{
+    scope: string;
+    key: string;
+  } | null>(null);
 
   const candidates = releasesFor(option, host, releases);
   const choices = modelChoices(candidates);
-  const choice = choices.find(({ key }) => key === modelKey) ?? choices[0];
+  const scope = `${option.id}/${host}`;
+  const choice =
+    selection?.scope === scope
+      ? choices.find(({ key }) => key === selection.key)
+      : choices[0];
+  if (!choice) {
+    return (
+      <div className="grid justify-items-start gap-4 py-12">
+        <output>
+          Your selected model is no longer listed for this release.
+        </output>
+        <button
+          type="button"
+          className="cursor-pointer underline"
+          onClick={() => setSelection(null)}
+        >
+          Review available models
+        </button>
+      </div>
+    );
+  }
   const { release } = choice;
   const published = INSTALL_METHODS.filter((method) => release[method]);
   const methods = published.length > 0 ? published : INSTALL_METHODS;
@@ -81,7 +111,7 @@ export function OptionDownload() {
           <ModelSelect
             choices={choices}
             selected={choice}
-            onSelect={setModelKey}
+            onSelect={(key) => setSelection({ scope, key })}
           />
         )}
       </OptionPanel>
