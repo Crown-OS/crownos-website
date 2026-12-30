@@ -75,10 +75,11 @@ export async function loadCatalog(
   try {
     const [catalog, signature] = await Promise.all([
       source.fetch(source.catalogUrl, init),
-      source.fetch(source.signatureUrl, init),
+      source.fetch(source.signatureUrl, init).catch(() => null),
     ]);
     if (catalog.status === NOT_FOUND) return failed("unpublished");
     if (!catalog.ok) return failed("unreachable");
+    if (!signature) return failed("unreachable");
     if (signature.status === NOT_FOUND) return failed("untrusted");
     if (!signature.ok) return failed("unreachable");
     return await verifyCatalog(

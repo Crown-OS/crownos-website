@@ -32,6 +32,17 @@ const load = (served: Served, publicKey?: string) =>
   loadCatalog(undefined, source(served, publicKey));
 
 describe("loadCatalog", () => {
+  test("reports an unpublished catalog even if its signature request fails", async () => {
+    const state = await loadCatalog(undefined, {
+      ...source({}),
+      fetch: async (url) => {
+        if (url === "signature") throw new Error("offline");
+        return new Response("", { status: 404 });
+      },
+    });
+    assert.equal(state.problem, "unpublished");
+  });
+
   test("accepts a catalog with a valid signature", async () => {
     const { catalog, problem } = await load({
       catalog: new Response(body),
