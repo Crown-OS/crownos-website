@@ -22,6 +22,8 @@ export const downloadCopy = {
   notesLabel: "Release notes",
   assistantMissing:
     "The Migration Assistant for this platform isn't out yet. Use the installation image for now.",
+  appleAssistantMissing:
+    "This image requires the Migration Assistant for Apple silicon. Wait for the assistant before you install CrownOS.",
   imageMissing:
     "There's no separate installation image for this platform yet. The Migration Assistant downloads what it needs.",
   developmentLinks: {

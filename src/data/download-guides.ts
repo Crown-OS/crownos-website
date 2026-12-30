@@ -103,6 +103,10 @@ const appleSiliconInstall: GuideFor = () => ({
 });
 
 const intelMacUsbSteps: readonly GuideStep[] = [
+  {
+    title: "Check for unallocated space",
+    body: "Back up your Mac with Time Machine. The installer needs unallocated disk space outside the macOS container. If you only have free space inside macOS, use the Migration Assistant when it is available. Leave the macOS and Recovery partitions intact.",
+  },
   writeUsbStep("macos"),
   {
     title: "Start from the USB drive",

@@ -69,7 +69,11 @@ export function DownloadActions({
       </div>
       {!(assistant && image) && (
         <p className="max-w-[34em] text-[0.875rem] leading-6 tracking-[-0.011em] text-white/55">
-          {image ? downloadCopy.assistantMissing : downloadCopy.imageMissing}
+          {!image
+            ? downloadCopy.imageMissing
+            : option.platform === "apple-silicon"
+              ? downloadCopy.appleAssistantMissing
+              : downloadCopy.assistantMissing}
         </p>
       )}
     </div>

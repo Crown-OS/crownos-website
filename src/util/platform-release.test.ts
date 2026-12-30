@@ -165,6 +165,38 @@ describe("releasesFor", () => {
 });
 
 describe("guides", () => {
+  test("uses the downloaded names in hash and signature commands", () => {
+    const image = {
+      ...artifactFixture("CrownOS%20preview.iso"),
+      signature: "https://download.crownos.org/preview.asc",
+    };
+    const [release] = releasesFor(
+      downloadOption("windows-x86"),
+      "windows",
+      withCatalog(entryFixture({ image, assistant: null })),
+    );
+    const steps = verificationSteps(release, "windows");
+    assert.equal(
+      steps[0].command,
+      'Get-FileHash "CrownOS preview.iso" -Algorithm SHA256',
+    );
+    assert.equal(
+      steps.at(-1)?.command,
+      'gpg --verify preview.asc "CrownOS preview.iso"',
+    );
+  });
+
+  test("links to the checksum when the ISO metadata is unavailable", () => {
+    const [release] = releasesFor(downloadOption("windows-x86"), "windows", {
+      ...withoutCatalog("unpublished"),
+      latest: null,
+    });
+    assert.equal(
+      verificationSteps(release, "windows")[0].links?.[0].href,
+      latestRelease.checksum,
+    );
+  });
+
   test("cover every option, host and method", () => {
     for (const option of downloadOptions) {
       assert.deepEqual(
