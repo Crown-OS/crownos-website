@@ -50,7 +50,9 @@ export async function fetchLatestRelease(
 }
 
 export const formatReleaseSize = (bytes: number) =>
-  `${(bytes / 1e9).toFixed(2)} GB`;
+  bytes >= 1e9
+    ? `${(bytes / 1e9).toFixed(2)} GB`
+    : `${Math.max(1, Math.round(bytes / 1e6))} MB`;
 
 export const formatReleaseDate = (published: string) =>
   RELEASE_DATE.format(new Date(published));

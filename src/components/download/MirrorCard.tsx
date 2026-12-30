@@ -1,27 +1,42 @@
 import { OutwardArrow } from "@/components/blog/OutwardArrow";
 import { PlatformCardShell } from "@/components/platform/PlatformCardShell";
-import { downloadIsoClick } from "@/data/analytics";
-import { downloadCopy, type Mirror } from "@/data/download";
+import { downloadClick } from "@/data/analytics";
+import type { Mirror } from "@/data/download";
+import { downloadCopy } from "@/data/download-copy";
+import type { InstallMethod } from "@/data/download-guides";
+import type { DownloadOptionId } from "@/data/download-options";
 
-export function MirrorCard({ mirror }: { mirror: Mirror }) {
+export function MirrorCard({
+  mirror,
+  method,
+  optionId,
+}: {
+  mirror: Mirror;
+  method: InstallMethod;
+  optionId: DownloadOptionId;
+}) {
   return (
     <PlatformCardShell className="relative rounded-[2rem] border border-white/8 bg-surface">
       <a
         href={mirror.href}
-        {...downloadIsoClick("mirrors", mirror)}
+        {...downloadClick(method, {
+          placement: "mirrors",
+          platform: optionId,
+          mirror: mirror.name,
+        })}
         className="group grid h-full gap-10 p-8 md:p-10"
       >
         <div className="flex items-start justify-between gap-6">
-          <div className="grid gap-2">
-            <h3 className="flex flex-wrap items-center gap-3 text-2xl font-medium tracking-[-0.025em] text-white">
+          <div className="grid min-w-0 gap-2">
+            <h4 className="flex flex-wrap items-center gap-3 text-2xl font-medium tracking-[-0.025em] break-words text-white">
               {mirror.name}
               {mirror.isRecommended && (
                 <span className="rounded-full border border-white/15 px-2.5 py-1 text-xs font-medium tracking-[-0.005em] text-white/80">
                   {downloadCopy.recommended}
                 </span>
               )}
-            </h3>
-            <p className="font-mono text-[0.8125rem] tracking-normal text-muted">
+            </h4>
+            <p className="font-mono text-[0.8125rem] tracking-normal break-words text-muted">
               {mirror.host}
             </p>
           </div>

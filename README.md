@@ -20,6 +20,18 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Release Catalog
+
+`/download` reads `https://download.crownos.org/catalog.json` and checks the Ed25519 signature in `catalog.sig` at build time and again in the browser. Set the public key when you build:
+
+```bash
+NEXT_PUBLIC_CROWNOS_CATALOG_PUBLIC_KEY=<64 hex characters> bun run build
+```
+
+Without a key, or without a catalog that verifies, the page only offers the latest x86-64 ISO. Both files must send `Access-Control-Allow-Origin`, or browsers can't read them.
+
+Run the tests with `bun run test`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

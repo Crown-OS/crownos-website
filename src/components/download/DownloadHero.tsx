@@ -1,17 +1,14 @@
-import { DiscIcon } from "@/components/icons/DiscIcon";
-import { ArrowButton } from "@/components/ui/ArrowButton";
-import { downloadIsoClick } from "@/data/analytics";
-import { downloadCopy, latestRelease, primaryMirror } from "@/data/download";
+import { downloadCopy } from "@/data/download-copy";
 import { delayStyle } from "@/data/entrance";
-import { ReleaseFacts } from "./ReleaseFacts";
+import { DetectedDevice } from "./DetectedDevice";
 
 const STAGGER_MS = 90;
 const stagger = (step: number) => delayStyle(step * STAGGER_MS);
 
 export function DownloadHero() {
-  const { eyebrow, title, lead, primaryLabel, notesLabel } = downloadCopy;
+  const { eyebrow, title, lead } = downloadCopy;
   return (
-    <header className="relative isolate grid justify-items-center px-gutter pt-28 text-center md:pt-40">
+    <header className="relative isolate grid justify-items-center px-gutter pt-20 text-center md:pt-28">
       <span aria-hidden="true" className="blog-hero-grid download-hero-drift" />
       <span aria-hidden="true" className="download-hero-glow" />
       <p
@@ -33,34 +30,13 @@ export function DownloadHero() {
       <p
         data-reveal
         style={stagger(2)}
-        className="mt-6 max-w-[30em] text-lead text-muted"
+        className="mt-6 max-w-[30em] text-lead text-pretty text-muted"
       >
         {lead}
       </p>
-      <div
-        data-reveal
-        style={stagger(3)}
-        className="mt-10 flex flex-wrap justify-center gap-3"
-      >
-        <ArrowButton
-          href={latestRelease.notes}
-          target="_blank"
-          rel="noreferrer"
-          variant="dark"
-          arrow="outward"
-        >
-          {notesLabel}
-        </ArrowButton>
-        <ArrowButton
-          href={primaryMirror.href}
-          {...downloadIsoClick("download-page")}
-          hasBeam
-          icon={<DiscIcon className="size-5" />}
-        >
-          {primaryLabel}
-        </ArrowButton>
+      <div data-reveal style={stagger(3)} className="mt-5">
+        <DetectedDevice />
       </div>
-      <ReleaseFacts className="mt-7" />
     </header>
   );
 }
