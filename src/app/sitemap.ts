@@ -1,5 +1,12 @@
 import type { MetadataRoute } from "next";
-import { blogPath, downloadPath, knowledgePath, postPath } from "@/data/routes";
+import { DOWNLOAD_OPTION_IDS } from "@/data/download-options";
+import {
+  blogPath,
+  downloadOptionPath,
+  downloadPath,
+  knowledgePath,
+  postPath,
+} from "@/data/routes";
 import { site } from "@/data/site";
 import { loadPostMetas } from "@/util/blog";
 
@@ -27,6 +34,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...DOWNLOAD_OPTION_IDS.map((id) => ({
+      url: absolute(downloadOptionPath(id)),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
     {
       url: absolute(knowledgePath),
       changeFrequency: "weekly",

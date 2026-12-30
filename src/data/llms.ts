@@ -49,7 +49,7 @@ export const llmsOptionalLinks: readonly LlmsLink[] = [
   {
     title: "Download",
     href: site.downloadPage,
-    note: "The latest signed ISO, its mirrors and how to verify and install it.",
+    note: "Downloads and support status for seven kinds of computer, with mirrors and how to verify, install and recover.",
   },
   {
     title: "Community",

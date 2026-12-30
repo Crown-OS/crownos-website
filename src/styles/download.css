@@ -39,6 +39,19 @@
   }
 }
 
+@utility option-swap {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: option-swap 0.5s var(--ease-out-expo) both;
+  }
+}
+
+@keyframes option-swap {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
 @keyframes download-drift {
   to {
     translate: -50% 12rem;

@@ -4,11 +4,10 @@ import { DiscordIcon } from "@/components/icons/DiscordIcon";
 import { SplitLetters } from "@/components/motion/SplitLetters";
 import { ArrowButton } from "@/components/ui/ArrowButton";
 import { SweepSlogan } from "@/components/ui/SweepSlogan";
-import { downloadIsoClick } from "@/data/analytics";
 import { discordInviteUrl } from "@/data/community";
-import { latestIsoUrl } from "@/data/download";
 import { delayStyle, entranceDelay } from "@/data/entrance";
 import { hero } from "@/data/hero";
+import { downloadPath } from "@/data/routes";
 import { HeroLaptop } from "./HeroLaptop";
 
 const SLOGAN_TIMING = delayStyle(entranceDelay.slogan, {
@@ -86,12 +85,12 @@ export function Hero() {
             Join Discord
           </ArrowButton>
           <ArrowButton
-            href={latestIsoUrl}
-            {...downloadIsoClick("hero")}
+            href={downloadPath}
+            arrow="right"
             hasBeam
             icon={<DiscIcon className="size-5" />}
           >
-            Download ISO
+            Download CrownOS
           </ArrowButton>
         </div>
       </div>

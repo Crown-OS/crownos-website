@@ -92,7 +92,8 @@ const identity: KnowledgeSection = {
         { term: "Source code", value: site.repository, href: site.repository },
         {
           term: "Download",
-          value: "Latest ISO from the Cloudflare and SourceForge mirrors",
+          value:
+            "Seven options for Windows, Linux, Mac and Snapdragon computers, each with its support status. The x86-64 ISO is on the Cloudflare and SourceForge mirrors",
           href: site.downloadPage,
         },
         { term: "Community", value: "Discord", href: site.community },
